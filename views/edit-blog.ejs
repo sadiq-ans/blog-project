@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Blog - MyBlog</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+
+<body>
+
+    <div class="page">
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-regular fa-file-lines"></i>
+                </div>
+                <h2>MyBlog</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/blogs" class="active">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>All Posts</span>
+                </a>
+
+                <a href="#">
+                    <i class="fa-regular fa-bookmark"></i>
+                    <span>Bookmarks</span>
+                </a>
+
+                <a href="#">
+                    <i class="fa-regular fa-trash-can"></i>
+                    <span>Trash</span>
+                </a>
+            </nav>
+
+            <div class="logout">
+                <a href="#">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN ================= -->
+
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search posts...">
+                </div>
+
+                <div class="user">
+                    U
+                </div>
+            </header>
+
+            <!-- Content -->
+            <section class="content">
+                <!-- Page Heading -->
+                <div class="page-heading">
+                    <div>
+                        <h1>Edit Blog</h1>
+                        <p>
+                            Update your blog post information.
+                        </p>
+                    </div>
+
+                    <a href="/blogs" class="back-button">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back to Posts
+                    </a>
+                </div>
+
+                <!-- Form Card -->
+                <div class="form-card">
+                    <form action="/blogs/<%= blog._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+                        <!-- Current Image -->
+                        <div class="current-image">
+                            <img src="/uploads/<%= blog.image %>" alt="<%= blog.title %>">
+                        </div>
+
+                        <!-- Image -->
+                        <div class="form-group">
+                            <label for="image">
+                                Blog Image
+                            </label>
+                            <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
+                            <img id="imagePreview" class="image-preview" alt="New Image Preview">
+                            <small>
+                                Leave empty to keep the current image.
+                            </small>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="form-group">
+                            <label for="title">
+                                Blog Title
+                            </label>
+                            <input type="text" id="title" name="title" value="<%= blog.title %>"
+                                placeholder="Enter blog title" required>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label for="description">
+                                Description
+                            </label>
+                            <textarea id="description" name="description" rows="8"
+                                placeholder="Write your blog description..." required><%= blog.description %></textarea>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="form-group">
+                            <label for="issueDate">
+                                Issue Date
+                            </label>
+                            <input type="date" id="issueDate" name="issueDate"
+                                value="<%= new Date(blog.issueDate).toISOString().split('T')[0] %>" required>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="form-actions">
+                            <a href="/blogs" class="cancel-button">
+                                Cancel
+                            </a>
+                            <button type="submit" class="submit-button">
+                                <i class="fa-regular fa-floppy-disk"></i>
+                                Update Blog
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script>
+        const imageInput = document.getElementById("image");
+        const imagePreview = document.getElementById("imagePreview");
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreview.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Blog - MyBlog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <div class="page">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-regular fa-file-lines"></i>
+                </div>
+                <h2>MyBlog</h2>
+            </div>
+
+
+            <nav class="sidebar-nav">
+                <a href="/">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/blogs/add" class="active">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add New Blog</span>
+                </a>
+
+
+                <a href="/blogs">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>All Posts</span>
+                </a>
+
+                <a href="#">
+                    <i class="fa-regular fa-bookmark"></i>
+                    <span>Bookmarks</span>
+                </a>
+
+                <a href="#">
+                    <i class="fa-regular fa-trash-can"></i>
+                    <span>Trash</span>
+                </a>
+            </nav>
+
+            <div class="logout">
+                <a href="#">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="topbar">
+                <div class="search">
+                    🔍
+                    <input type="text" placeholder="Search posts...">
+                </div>
+                <div class="user">
+                    U
+                </div>
+            </header>
+
+            <!-- Content -->
+            <section class="content">
+                <div class="page-heading">
+                    <div>
+                        <h1>Add New Blog</h1>
+                        <p>
+                            Create a new blog post for your readers.
+                        </p>
+                    </div>
+                    <a href="/blogs" class="back-button">
+                        ← Back to Posts
+                    </a>
+                </div>
+
+                <!-- Add Blog Form -->
+                <div class="form-card">
+                    <form action="/blogs/add" method="POST" enctype="multipart/form-data">
+                        <!-- Image -->
+                        <div class="form-group">
+                            <label for="image">
+                                Blog Image
+                            </label>
+                            <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp"
+                                required>
+                            <img id="imagePreview" class="image-preview" alt="Image Preview">
+                            <small>
+                                JPG, PNG or WEBP. Maximum 5MB.
+                            </small>
+                        </div>
+
+                        <!-- Title -->
+                        <div class="form-group">
+                            <label for="title">
+                                Blog Title
+                            </label>
+                            <input type="text" id="title" name="title" placeholder="Enter blog title" required>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="form-group">
+                            <label for="description">
+                                Description
+                            </label>
+                            <textarea id="description" name="description" rows="7"
+                                placeholder="Write your blog description..." required></textarea>
+                        </div>
+
+                        <!-- Issue Date -->
+                        <div class="form-group">
+                            <label for="issueDate">
+                                Issue Date
+                            </label>
+                            <input type="date" id="issueDate" name="issueDate" required>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="form-actions">
+                            <a href="/blogs" class="cancel-button">
+                                Cancel
+                            </a>
+                            <button type="submit" class="submit-button">
+                                + Add Blog
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const imageInput = document.getElementById("image");
+        const imagePreview = document.getElementById("imagePreview");
+
+        imageInput.addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+                imagePreview.src = URL.createObjectURL(file);
+                imagePreview.style.display = "block";
+            }
+        });
+    </script>
+
+    </body>
+
+</html>

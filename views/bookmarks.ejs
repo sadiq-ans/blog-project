@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmarks - MyBlog</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-regular fa-file-lines"></i>
+                </div>
+                <h2>MyBlog</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/blogs">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>All Posts</span>
+                </a>
+
+                <!-- BOOKMARK ACTIVE -->
+                <a href="/bookmarks" class="active">
+                    <i class="fa-solid fa-bookmark"></i>
+                    <span>Bookmarks</span>
+                </a>
+
+                <a href="#">
+                    <i class="fa-regular fa-trash-can"></i>
+                    <span>Trash</span>
+                </a>
+            </nav>
+
+            <div class="logout">
+                <a href="#">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN ================= -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search posts...">
+                </div>
+
+                <div class="user">
+                    U
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+
+            <section class="content">
+
+
+                <!-- PAGE HEADING -->
+                <div class="page-heading">
+                    <div>
+                        <h1>Bookmarks</h1>
+                        <p>
+                            Your saved blog posts.
+                        </p>
+                    </div>
+                    <a href="/blogs" class="back-button">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        All Posts
+                    </a>
+                </div>
+
+                <!-- BOOKMARK BLOGS -->
+                <% if (blogs.length===0) { %>
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </div>
+                        <h2>No Bookmarks Yet</h2>
+                        <p>
+                            You haven't bookmarked any blog posts yet.
+                        </p>
+                        <a href="/blogs" class="submit-button">
+                            <i class="fa-regular fa-file-lines"></i>
+                            Browse Posts
+                        </a>
+                    </div>
+                    <% } else { %>
+                        <div class="posts-list">
+                            <% blogs.forEach(blog=> { %>
+                                <div class="post-card">
+                                    <!-- IMAGE -->
+                                    <img src="/uploads/<%= blog.image %>" alt="<%= blog.title %>" class="post-image">
+
+                                    <!-- CONTENT -->
+                                    <div class="post-info">
+                                        <h3>
+                                            <%= blog.title %>
+                                        </h3>
+                                        <p>
+                                            <%= blog.description.length> 100
+                                                ? blog.description.substring(0, 100) + "..."
+                                                : blog.description
+                                                %>
+                                        </p>
+                                        <div class="post-meta">
+                                            <span>
+                                                <i class="fa-regular fa-calendar"></i>
+                                                <%= new Date(blog.issueDate).toLocaleDateString() %>
+                                            </span>
+                                            <span class="published">
+                                                <i class="fa-solid fa-circle"></i>
+                                                Bookmarked
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- ACTIONS -->
+                                    <div class="post-actions">
+                                        <!-- View -->
+                                        <a href="/blogs/<%= blog._id %>" class="icon-button" title="View">
+                                            <i class="fa-regular fa-eye"></i>
+                                        </a>
+
+                                        <!-- Edit -->
+                                        <a href="/blogs/<%= blog._id %>/edit" class="icon-button" title="Edit">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+
+                                        <!-- Delete -->
+                                        <form action="/blogs/<%= blog._id %>?_method=DELETE" method="POST"
+                                            style="display: inline;"
+                                            onsubmit="return confirm('Are you sure you want to delete this blog?')">
+                                            <button type="submit" class="icon-button delete-button" title="Delete">
+                                                <i class="fa-regular fa-trash-can"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                                <% }) %>
+                        </div>
+                        <% } %>
+            </section>
+        </main>
+    </div>
+
+</body>
+
+</html>
